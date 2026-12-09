@@ -30,6 +30,20 @@ keyhole --json2bson out/<hostname>-stats.json --maobi https://maobi-url
 # => bson file written and HTML report generated
 ```
 
+### Generating a local HTML report
+
+`--report` generates a self-contained HTML report (summary cards, replica set members, shards, databases, collections, chunk distribution, sample and raw documents) from a `.bson.gz` output file or an edited `.json` file. No server is required:
+
+```bash
+keyhole --report out/<hostname>-stats.bson.gz
+# => HTML report written to out/<hostname>-stats.html
+
+# report from redacted data
+keyhole --bson2json out/<hostname>-stats.bson.gz
+# edit out/<hostname>-stats.json, then:
+keyhole --report out/<hostname>-stats.json
+```
+
 ## License
 
 [Apache-2.0 License](LICENSE)
