@@ -61,6 +61,8 @@ func Run(fullVersion string) {
 	port := flag.Int("port", 5408, "web server port number")
 	obfuscate := flag.Bool("obfuscate", false, "obfuscate PII data")
 	print := flag.String("print", "", "print contents of input file")
+	bson2json := flag.String("bson2json", "", "convert a keyhole .bson.gz output file to an editable .json file")
+	json2bson := flag.String("json2bson", "", "convert an edited .json file back to a .bson.gz file for maobi")
 	redaction := flag.Bool("redact", false, "obfuscate PII data (same as -obfuscate)")
 	regex := flag.String("regex", "", "regex pattern for loginfo")
 	request := flag.String("request", "", "Atlas API command")
@@ -189,6 +191,26 @@ func Run(fullVersion string) {
 		l.SetVerbose(*verbose)
 		if err = AnalyzeMongoLogs(l, flag.Args(), *maobiURL); err != nil {
 			log.Fatal(err)
+		}
+		return
+	} else if *bson2json != "" {
+		var ofile string
+		if ofile, err = BSONToJSONFile(*bson2json); err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("json data written to", ofile)
+		return
+	} else if *json2bson != "" {
+		var ofile string
+		var data []byte
+		if ofile, data, err = JSONToBSONFile(*json2bson); err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("bson data written to", ofile)
+		if *maobiURL != "" {
+			if err = GenerateMaobiReport(*maobiURL, data, ofile); err != nil {
+				log.Fatal(err)
+			}
 		}
 		return
 	} else if *print != "" {

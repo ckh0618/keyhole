@@ -6,6 +6,30 @@ Keyhole is a tool to explore MongoDB deployments. Instructions are available at
 
 For MongoDB JSON logs parsing, use the improved [Hatchet](https://github.com/simagix/hatchet) project.
 
+## Usage
+
+### Reviewing and redacting sensitive data in output files
+
+Keyhole output files (`-stats.bson.gz`, `-index.bson.gz`, `-log.bson.gz`) are in BSON format. To review what data leaves your cluster and replace or redact sensitive values before sharing:
+
+```bash
+# 1. Convert a .bson.gz output file to an editable Extended JSON file
+#    (pretty-printed documents separated by `---` lines)
+keyhole --bson2json out/<hostname>-stats.bson.gz
+# => json data written to out/<hostname>-stats.json
+
+# 2. Edit the .json file with any editor to replace or redact sensitive values
+#    (names, emails, IP addresses, etc.)
+
+# 3. Convert the edited file back to a .bson.gz file maobi can visualize,
+#    optionally generating an HTML report in the same step
+keyhole --json2bson out/<hostname>-stats.json
+# => bson data written to out/<hostname>-stats.bson.gz
+
+keyhole --json2bson out/<hostname>-stats.json --maobi https://maobi-url
+# => bson file written and HTML report generated
+```
+
 ## License
 
 [Apache-2.0 License](LICENSE)
