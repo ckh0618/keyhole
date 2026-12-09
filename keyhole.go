@@ -63,6 +63,7 @@ func Run(fullVersion string) {
 	print := flag.String("print", "", "print contents of input file")
 	bson2json := flag.String("bson2json", "", "convert a keyhole .bson.gz output file to an editable .json file")
 	json2bson := flag.String("json2bson", "", "convert an edited .json file back to a .bson.gz file for maobi")
+	report := flag.String("report", "", "generate a standalone HTML report from a .bson.gz or edited .json file")
 	redaction := flag.Bool("redact", false, "obfuscate PII data (same as -obfuscate)")
 	regex := flag.String("regex", "", "regex pattern for loginfo")
 	request := flag.String("request", "", "Atlas API command")
@@ -212,6 +213,13 @@ func Run(fullVersion string) {
 				log.Fatal(err)
 			}
 		}
+		return
+	} else if *report != "" {
+		var ofile string
+		if ofile, err = GenerateHTMLReport(*report); err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("HTML report written to", ofile)
 		return
 	} else if *print != "" {
 		printer := mdb.NewBSONPrinter(fullVersion)

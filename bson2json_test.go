@@ -124,3 +124,36 @@ func TestBSONToJSONToBSONRoundTrip(t *testing.T) {
 		t.Fatalf("expected primitive.ObjectID, got %T", docs[1]["_id"])
 	}
 }
+
+func TestGenerateHTMLReport(t *testing.T) {
+	dir := t.TempDir()
+	infile := createTestBSONFile(t, dir)
+
+	// from .bson.gz
+	ofile, err := GenerateHTMLReport(infile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(ofile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "MongoDB Cluster Report") {
+		t.Fatal("report header not found")
+	}
+	if !strings.Contains(string(data), `"test-cluster"`) {
+		t.Fatal("cluster data not embedded")
+	}
+	if got := strings.Count(string(data), "</script>"); got != 2 {
+		t.Fatalf("expected 2 script closing tags, got %v", got)
+	}
+
+	// from edited .json
+	jsonFile, err := BSONToJSONFile(infile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = GenerateHTMLReport(jsonFile); err != nil {
+		t.Fatal(err)
+	}
+}
