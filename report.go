@@ -341,7 +341,7 @@ for (const x of colls) {
   if (idxs.length) {
     html += '<p><span class="click" onclick="tg(\'idx-' + x.c.__id + '\')"><strong>Indexes</strong></span></p><div class="panel" id="idx-' + x.c.__id + '">';
     html += '<table><thead><tr><th></th><th>name</th><th>key</th><th>unique</th><th>TTL</th></tr></thead><tbody>';
-    idxs.forEach((ix, i) => html += '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(ix.name) + '</td><td class="idx-key">' + esc(keyStr(ix.key)) + '</td><td>' + esc(ix.unique || '') + '</td><td>' + esc(ix.expireAfterSeconds ?? '') + '</td></tr>');
+    idxs.forEach((ix, i) => html += '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(ix.name) + '</td><td class="idx-key">' + esc(keyStr(ix.key)) + '</td><td>' + esc(ix.unique || '') + '</td><td>' + esc(ix.expireAfterSeconds >= 0 ? ix.expireAfterSeconds + 's' : '') + '</td></tr>');
     html += '</tbody></table></div>';
   }
   const chks = x.c.chunks || [];
