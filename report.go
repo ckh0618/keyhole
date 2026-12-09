@@ -335,7 +335,7 @@ for (const x of colls) {
 
   const doc = x.c.document;
   if (doc && Object.keys(doc).length) {
-    html += '<p><span class="click" onclick="tg(\'sample-' + x.c.__id + '\')"><strong>Sample Document</strong></span></p><div class="panel closed" id="sample-' + x.c.__id + '"><pre>' + esc(JSON.stringify(doc, null, 2)) + '</pre></div>';
+    html += '<p><span class="click" onclick="tg(\'sample-' + x.c.__id + '\')"><strong>Sample Document</strong></span></p><div class="panel" id="sample-' + x.c.__id + '"><pre>' + esc(JSON.stringify(doc, null, 2)) + '</pre></div>';
   }
   const idxs = x.c.indexes || [];
   if (idxs.length) {
