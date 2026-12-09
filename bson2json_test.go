@@ -138,7 +138,7 @@ func TestGenerateHTMLReport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(data), "MongoDB Cluster Report") {
+	if !strings.Contains(string(data), "Maobi-style") {
 		t.Fatal("report header not found")
 	}
 	if !strings.Contains(string(data), `"test-cluster"`) {
